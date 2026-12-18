@@ -1,6 +1,6 @@
 # Sellbird (open-bot plugin)
 
-[Sellbird](https://github.com/ethanplusai/sellbird) — the open-source outreach
+[Sellbird](https://x.com/sellbirdagent) — the open-source outreach
 platform that finds companies and decision makers, checks their email
 addresses, writes personal cold email, sends it and handles the replies —
 adapted to run on an open-bot desktop as a plugin.
@@ -48,8 +48,8 @@ everything at once.
 
 ## License and attribution
 
-This is a derivative work of [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird)
-(formerly Harvey): its dashboard UI, signal vocabulary, playbooks and
+This is a derivative work of the open-source Sellbird project (formerly
+Harvey): its dashboard UI, signal vocabulary, playbooks and
 endpoint shapes are carried over. Sellbird is licensed under **AGPL-3.0**, and
 so is this plugin. Changes and adaptations: the backend is a new Bun/TypeScript
 implementation on a single SQLite store, the engine is your open-bot agent.

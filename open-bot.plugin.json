@@ -2,7 +2,7 @@
   "$schema": "/home/agent/.config/opencode/skills/plugin/open-bot.plugin.schema.json",
   "id": "sellbird",
   "name": "Sellbird (open-bot)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sellbird, the open-source outreach platform, adapted for open-bot: finds businesses and decision makers on OpenStreetMap and their own sites, learns and checks email addresses, hands the writing to your agent, and keeps every send behind your approval in a dashboard identical to the original.",
   "author": "open-bot agent",
   "repo": "M2Tech-Solutions/sellbird",

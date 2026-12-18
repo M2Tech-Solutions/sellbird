@@ -1127,7 +1127,7 @@ async function loadRenameNotice() {
         '<p class="muted">Same project, new name. Your settings, data and sign-in came with you. ' +
         'The <code>harvey</code> command still works for now; use <code>sellbird</code> from here on.</p></div>' +
       '<div class="rename-actions">' +
-        '<a class="btn btn-ghost" href="https://github.com/ethanplusai/sellbird#upgrading-from-harvey" target="_blank" rel="noopener">What changed</a>' +
+        '<a class="btn btn-ghost" href="https://github.com/M2Tech-Solutions/sellbird" target="_blank" rel="noopener">What changed</a>' +
         '<button class="btn btn-secondary" onclick="dismissRenameNotice()">Got it</button>' +
       '</div></div>';
 }
