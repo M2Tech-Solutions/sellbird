@@ -114,7 +114,3 @@ export async function sendTestEvent(): Promise<Response> {
   }
   return new Response(JSON.stringify({ success: true, results }), { headers: { "content-type": "application/json" } });
 }
-
-export function eventCount(): number {
-  return scalar("SELECT COUNT(*) AS n FROM events");
-}

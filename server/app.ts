@@ -540,21 +540,6 @@ function hideLock() {
   if (el) el.style.display = 'none';
 }
 
-function unlockWithToken(event) {
-  event.preventDefault();
-  const input = document.getElementById('lock-token');
-  const value = (input.value || '').trim();
-  input.value = '';
-  if (!setAuthToken(value)) {
-    document.getElementById('lock-reason').textContent =
-      'This dashboard opens unlocked through the open-bot dashboard tab — re-open the Sellbird tab or the chat button.';
-    return;
-  }
-  hideLock();
-  loadCurrentTab();
-  loadSellbirdStatus();
-}
-
 // Downloads go through the same authorised fetch and are handed to the
 // browser as a local blob, so no download URL ever carries the token.
 async function downloadCsv(path, filename, btn) {
@@ -914,55 +899,6 @@ function applyCounts(data) {
 
 // ── Live status: the "what's happening?" answer, kept on screen ──
 
-async function loadLiveStatus() {
-  const el = document.getElementById('live-status');
-  if (!el) return;
-  const d = await api('api/live-status');
-  if (!d || !Array.isArray(d.steps)) {
-    // Keep the last good numbers on screen, but never let them pass for live.
-    const flag = el.querySelector('.live-flag');
-    if (flag) flag.textContent = "Can't reach Sellbird right now. The numbers below may be old.";
-    else el.innerHTML = '<p class="muted live-flag">Can\'t reach Sellbird right now. ' +
-      'Is the dashboard window still open?</p>';
-    return;
-  }
-  const glyph = {done: icon('check'), running: '<span class="pulse"></span>', partial: '', waiting: ''};
-  const fill = {done: 'var(--good)', running: 'var(--accent)', partial: 'var(--accent)', waiting: 'var(--line-strong)'};
-  const rows = d.steps.map(s => {
-    const st = Object.prototype.hasOwnProperty.call(glyph, s.state) ? s.state : 'waiting';
-    const pct = s.total ? Math.min(100, Math.round(100 * s.done / s.total)) : 0;
-    const bar = s.total
-      ? '<div class="bar"><span style="width:' + pct + '%;background:' + fill[st] + '"></span></div>'
-      : '';
-    return '<div class="step">' +
-      '<span class="step-icon ' + st + '">' + glyph[st] + '</span>' +
-      '<span class="step-label">' + escHtml(s.label) + '</span>' +
-      '<span class="step-detail">' + escHtml(s.detail) + '</span>' + bar +
-    '</div>';
-  }).join('');
-  const jobName = r => r.stage === 'profile' ? 'Reading websites'
-    : r.stage === 'discover' ? 'Searching for businesses (' + (r.provider || '') + ')'
-    : String(r.stage || 'Job');
-  const running = d.running || [];
-  const runningHtml = running.length
-    ? running.map(r => '<span class="live-now"><span class="pulse"></span>' + escHtml(jobName(r)) +
-        ' · ' + r.elapsed_min + ' min' + (r.eta_text ? ' · ' + escHtml(r.eta_text) : '') + '</span>').join('')
-    : '<span class="live-now">Nothing running right now</span>';
-  const stoppedHtml = (d.stopped || []).length
-    ? '<div class="banner bad" style="margin:8px 0 0">' + icon('alert') + '<p style="color:inherit">' +
-      (d.stopped || []).map(r => escHtml(jobName(r))).join(', ') + ' stopped before finishing.</p></div>'
-    : '';
-  el.innerHTML =
-    '<div class="live-head">' + runningHtml +
-      '<span class="setup-pct">Cost so far $' + Number(d.cost_usd || 0).toFixed(2) + '</span></div>' +
-    stoppedHtml +
-    '<div class="steps">' + rows + '</div>' +
-    (d.next ? '<div class="live-next">' + icon('arrow') + '<span><b>Next</b> · ' + escHtml(d.next) + '</span>' +
-      (d.next_tab ? '<button class="btn btn-secondary btn-sm" onclick="goTab(' + jsq(d.next_tab) + ')">Go</button>' : '') +
-      '</div>' : '') +
-    '<div class="live-flag">Updated ' + new Date().toLocaleTimeString() + '. Refreshes every 10 seconds.</div>';
-}
-
 // KPI cards. Totals come from /api/today; the 14-day bars from /api/trend.
 function renderFigures(stats) {
   const el = document.getElementById('today-kpis');
@@ -988,11 +924,6 @@ function renderFigures(stats) {
     stats.outbox_pending ? stats.outbox_pending + ' to approve' : '',
     stats.needs_human ? stats.needs_human + ' handed to you' : '',
   ].filter(Boolean).join(' · ') || 'nothing to approve';
-  const facts = document.getElementById('today-facts');
-  if (facts) facts.innerHTML =
-    '<span><b>' + (stats.companies || 0) + '</b> companies</span>' +
-    '<span><b>' + (stats.unprofiled || 0) + '</b> sites not read yet</span>' +
-    '<span><b>' + (stats.signals_confirmed || 0) + '</b> signals on</span>';
 
   el.innerHTML = '<div class="stats">' +
     card('found', 'People found', stats.prospects || 0, sparkBars(t.found, 'Contacts found per day, last 14 days'),
@@ -1010,39 +941,6 @@ let _trend = null;
 async function loadTrend() {
   const t = await api('api/trend?days=14&tz=' + -new Date().getTimezoneOffset());
   if (t && Array.isArray(t.days)) { _trend = t; renderFigures(_todayStats); }
-}
-
-// Contacts by stage: one bar, one legend, from /api/stats.
-async function loadFunnel() {
-  const el = document.getElementById('today-figures');
-  if (!el) return;
-  const data = await api('api/stats');
-  if (!data) return;  // offline: keep the last numbers; Today's queue says so
-  if (data.error) { el.innerHTML = '<p class="muted" style="font-size:13px">Couldn\'t read the pipeline.</p>'; return; }
-  const total = (data.prospects || {}).total || 0;
-  const pipe = data.pipeline || {};
-  const stages = [
-    ['To write', pipe.to_write || 0, 'c-accent-soft'],
-    ['Contacted', pipe.contacted || 0, 'c-accent'],
-    ['Replied', pipe.replied || 0, 'c-active'],
-    ['Interested', pipe.interested || 0, 'c-good'],
-    ['Ready to meet', pipe.ready_to_meet || 0, 'c-note'],
-    ['Closed out', pipe.closed_out || 0, 'c-idle'],
-  ];
-  if (!total) {
-    el.innerHTML = '<p class="muted" style="font-size:13px">No contacts yet. Scout adds them as it finds people.</p>';
-    return;
-  }
-  el.innerHTML =
-    '<div class="funnel-bar" role="img" aria-label="Contacts by stage">' +
-      stages.filter(s => s[1] > 0).map(s =>
-        '<span class="seg ' + s[2] + '" style="flex:' + s[1] + '" title="' + s[0] + ': ' + s[1] + '"></span>').join('') +
-    '</div>' +
-    '<div class="legend-rows">' + stages.map(s =>
-      '<div class="legend-row"><span class="legend-key"><i class="' + s[2] + '"></i>' + s[0] + '</span>' +
-      '<span class="legend-val">' + s[1] + '</span>' +
-      '<span class="legend-pct">' + Math.round(100 * s[1] / total) + '%</span></div>'
-    ).join('') + '</div>';
 }
 
 // Today's sentence: what the agent did since yesterday, then what needs you.
@@ -1091,26 +989,6 @@ function navCount(id, n) {
     const name = (item.querySelector('.lbl') || {}).textContent || '';
     item.setAttribute('aria-label', name + (n > 0 ? ', ' + n + ' waiting' : ''));
   }
-}
-
-async function loadRuns() {
-  const el = document.getElementById('today-runs');
-  const block = document.getElementById('today-runs-block');
-  if (!el) return;
-  const runs = await api('api/runs');
-  if (!Array.isArray(runs) || !runs.length) {
-    if (block) block.style.display = 'none';
-    el.innerHTML = '';
-    return;
-  }
-  if (block) block.style.display = '';
-  el.innerHTML = '<div class="runs">' + runs.slice(0, 5).map(r =>
-    '<div class="run">' +
-      '<span class="name">' + escHtml(r.stage) + '</span>' + badge(r.status) +
-      '<span class="when">' + relTime(r.started_at) + '</span>' +
-      '<span class="stats">' + (r.records || 0) + ' records · ' +
-        (r.cost_usd ? '$' + Number(r.cost_usd).toFixed(4) : 'free') + '</span>' +
-    '</div>').join('') + '</div>';
 }
 
 // ── Setup checklist (lives on Today, and disappears once it's done) ──
@@ -4113,21 +3991,6 @@ async function loadSuite() {
     'Ask your agent: <b>"What is left to switch on in Sellbird?"</b></p>';
 }
 
-async function loadTodaySuite() {
-  const sec = document.getElementById('today-suite-sec');
-  const el = document.getElementById('today-suite');
-  if (!sec || !el) return;
-  const d = await api('api/suite');
-  if (!d || d.error || !d.total) { sec.hidden = true; return; }
-  _suite = d;
-  const waiting = d.groups.flatMap(g => g.parts).filter(f => f.state === 'set').map(f => f.name);
-  sec.hidden = false;
-  el.innerHTML = linkRow('suite', '<span class="who" aria-hidden="true">' + icon('sparkle') + '</span><div class="grow">' +
-    '<p class="t">' + d.on + ' of ' + d.total + ' parts on</p><p class="s">' +
-    (waiting.length ? escHtml(waiting.slice(0, 3).join(', ')) + (waiting.length > 3 ? ' and more' : '') + ' waiting to be set up'
-      : 'Everything you can run here is set up') + '</p></div>', 'See everything Sellbird does');
-}
-
 async function loadSetup() {
   const el = document.getElementById('setup-body');
   if (!el) return;
@@ -6226,11 +6089,9 @@ try {
     loadCurrentTab,
     loadDiscoverProviders,
     loadEvents,
-    loadFunnel,
     loadInboxes,
     loadLeads,
     loadLimits,
-    loadLiveStatus,
     loadLog,
     loadLogs,
     loadMentionSetup,
@@ -6242,7 +6103,6 @@ try {
     loadProspects,
     loadRecords,
     loadRenameNotice,
-    loadRuns,
     loadSellbirdStatus,
     loadSendingModeCard,
     loadSettings,
@@ -6257,7 +6117,6 @@ try {
     loadToday,
     loadTodayActivity,
     loadTodayPage,
-    loadTodaySuite,
     loadTrend,
     loadUsage,
     localHM,
@@ -6423,7 +6282,6 @@ try {
     tzParam,
     unblockPhone,
     undoOptOut,
-    unlockWithToken,
     updateAddCommand,
     useFreeFinding,
     useOfferIdea,

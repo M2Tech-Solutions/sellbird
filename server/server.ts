@@ -42,7 +42,6 @@ async function body(req: Request): Promise<Record<string, unknown>> {
 }
 
 const started = Date.now();
-let ready = true;
 
 async function route(req: Request, pathname: string): Promise<Response> {
   const url = new URL(req.url);
@@ -279,7 +278,7 @@ export async function handle(req: Request): Promise<Response> {
   if (pathname === "/healthz") {
     // The store is warmed at import; a same-millisecond probe must not
     // answer 503 (flake), so readiness alone decides.
-    return withCors(ready ? new Response("ok") : new Response("starting", { status: 503 }));
+    return withCors(new Response("ok"));
   }
   // The 401 carries CORS too, so a misconfigured frame can SEE the refusal
   // instead of an opaque network error.
@@ -319,7 +318,7 @@ if (import.meta.main) {
     // The navigate long-poll holds a quiet connection for 25s: Bun's default
     // 10s idle timeout would kill it mid-poll.
     idleTimeout: 60,
-    ...(process.env.OPEN_BOT_PAGE_UI ? {} : {}),
+    development: false,
   });
   console.log(`sellbird page server listening on ${server.port}`);
 }

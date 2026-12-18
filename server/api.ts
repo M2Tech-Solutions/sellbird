@@ -152,7 +152,6 @@ const FR_CHECK_HELP: Record<string, string> = {
   find_sources: "Sellbird trouve les deux gratuitement : entreprises via OpenStreetMap, personnes via le site de chaque entreprise. Quand la liste gratuite s'épuise, voici les services recommandés.",
   signals: "Votre agent propose des signaux selon ce que vous vendez. Vous confirmez lesquels comptent.",
   venv: "Sellbird fonctionne comme plugin open-bot — déjà installé.",
-  email_provider2: "",
 };
 
 function frCheck(req: Request, c: Record<string, unknown>): Record<string, unknown> {

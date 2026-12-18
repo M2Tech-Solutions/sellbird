@@ -379,7 +379,6 @@ export async function runProfile(limit = 200): Promise<{ profiled: number; obser
     run("UPDATE companies SET profile_checked_at = ? WHERE id = ?", [nowStr(), c.id]);
   }
 
-  const status = engineState.stopRequested ? "stopped" : "completed";
   } catch (e) {
     errors.push(String(e));
   } finally {
