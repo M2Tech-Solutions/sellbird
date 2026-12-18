@@ -1,0 +1,340 @@
+{
+  "id": "sellbird-first-run",
+  "title": {
+    "en": "Welcome to Sellbird — the full walkthrough",
+    "fr": "Bienvenue dans Sellbird — la visite complète"
+  },
+  "version": 2,
+  "steps": [
+    {
+      "id": "welcome",
+      "page": "app:sellbird",
+      "target": "#today",
+      "title": {
+        "en": "Today — your dashboard",
+        "fr": "Today — votre tableau de bord"
+      },
+      "description": {
+        "en": "This is the first screen: what waits on you at the top, then how the pipeline is moving. The demo banner up there means every name you'll see is invented — safe to click anywhere.",
+        "fr": "C'est le premier écran : ce qui vous attend en haut, puis l'avancement du pipeline. La bannière démo signifie que tous les noms sont inventés — cliquez partout sans risque."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "dock",
+      "page": "app:sellbird",
+      "target": ".navlist",
+      "title": {
+        "en": "The dock — your seven places",
+        "fr": "Le dock — vos sept endroits"
+      },
+      "description": {
+        "en": "Seven places, one per stage of outreach. We'll walk through them one by one — each click in this tour really opens the page.",
+        "fr": "Sept endroits, un par étape de prospection. On les parcourt un par un — chaque clic de cette visite ouvre vraiment la page."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-outbound",
+      "page": "app:sellbird",
+      "target": ".navitem[data-place=\"outbound\"]",
+      "title": {
+        "en": "Outbound — where emails happen",
+        "fr": "Sortant — là où les emails partent"
+      },
+      "description": {
+        "en": "Click it. Outbound holds the outbox, replies, campaigns, finding businesses, signals and social.",
+        "fr": "Cliquez. Le Sortant contient la boîte d'envoi, les réponses, les campagnes, la recherche d'entreprises, les signaux et le social."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "outbox",
+      "page": "app:sellbird",
+      "target": "#outbox",
+      "title": {
+        "en": "Waiting for you — the approval desk",
+        "fr": "Vous attendent — le bureau d'approbation"
+      },
+      "description": {
+        "en": "Every email Sellbird writes lands here as a draft. Read it, edit it, then Approve to send or Reject to drop it. Nothing sends without this click. Demo addresses (.example) are refused at send time by design.",
+        "fr": "Chaque email rédigé par Sellbird arrive ici en brouillon. Lisez-le, modifiez-le, puis Approuvez pour envoyer ou Rejetez. Rien ne part sans ce clic. Les adresses démo (.example) sont refusées à l'envoi, par conception."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-discover",
+      "page": "app:sellbird",
+      "target": "[data-ob-tour=\"open-discover\"]",
+      "title": {
+        "en": "Find businesses — the discovery engine",
+        "fr": "Trouver des entreprises — le moteur de découverte"
+      },
+      "description": {
+        "en": "Click the \"Find businesses\" pill above. This is step one of the pipeline: it searches OpenStreetMap (free, no account) for the business types you sell to, then reads each website for buying signals.",
+        "fr": "Cliquez sur la pastille « Trouver des entreprises » ci-dessus. C'est l'étape 1 du pipeline : recherche OpenStreetMap (gratuit, sans compte) des types d'entreprises auxquels vous vendez, puis lecture de chaque site web."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "discover",
+      "page": "app:sellbird",
+      "target": "#discover",
+      "title": {
+        "en": "How discovery works",
+        "fr": "Comment fonctionne la découverte"
+      },
+      "description": {
+        "en": "Enter cities and launch — cost, if any, is shown before it runs. Each business found is read from its own website (booking gaps, ads, hiring) and the decision-maker's email is learned from their pages.",
+        "fr": "Entrez des villes et lancez — le coût éventuel est affiché avant l'exécution. Chaque entreprise trouvée est lue sur son propre site (réservations manquantes, publicités, recrutement) et l'email du décideur est appris depuis ses pages."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-signals",
+      "page": "app:sellbird",
+      "target": "[data-ob-tour=\"open-signals\"]",
+      "title": {
+        "en": "Signals — click to open",
+        "fr": "Signaux — cliquez pour ouvrir"
+      },
+      "description": {
+        "en": "Click the \"Signals\" pill. Signals are the facts that mark a good prospect for you: no online booking, running ads, hiring, old website.",
+        "fr": "Cliquez sur la pastille « Signaux ». Les signaux sont les indices d'un bon prospect : pas de réservation en ligne, publicités actives, recrutement, site vieillissant."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "signals",
+      "page": "app:sellbird",
+      "target": "#signals",
+      "title": {
+        "en": "You confirm — nothing collects without it",
+        "fr": "Vous confirmez — rien ne collecte sans vous"
+      },
+      "description": {
+        "en": "Sellbird proposes ~30 signals; you confirm which ones count. Discovery and profiling refuse to run until at least one is confirmed. Toggle, then Confirm.",
+        "fr": "Sellbird propose ~30 signaux ; vous confirmez lesquels comptent. La découverte et la lecture des sites refusent de tourner tant qu'aucun n'est confirmé. Cochez, puis Confirmez."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-inbound",
+      "page": "app:sellbird",
+      "target": ".navitem[data-place=\"inbound\"]",
+      "title": {
+        "en": "Inbound — click to open",
+        "fr": "Entrant — cliquez pour ouvrir"
+      },
+      "description": {
+        "en": "Click it. This is where people who reached YOU first land: leads from your site form, text messages, brand mentions.",
+        "fr": "Cliquez. C'est ici que atterrissent ceux qui vous ont contacté : prospects de votre formulaire, textos, mentions de marque."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "leads",
+      "page": "app:sellbird",
+      "target": "#leads",
+      "title": {
+        "en": "Leads — people who came to you",
+        "fr": "Prospects — ceux qui viennent à vous"
+      },
+      "description": {
+        "en": "Each lead gets a first answer drafted for your approval. Add the sender address of your site's form under Set up and submissions flow in automatically.",
+        "fr": "Chaque prospect reçoit une première réponse rédigée pour votre approbation. Ajoutez l'adresse de votre formulaire dans Réglages et les soumissions arrivent seules."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-people",
+      "page": "app:sellbird",
+      "target": ".navitem[data-place=\"people\"]",
+      "title": {
+        "en": "People — click to open",
+        "fr": "Personnes — cliquez pour ouvrir"
+      },
+      "description": {
+        "en": "Click it. Everyone Sellbird found or met, in one list.",
+        "fr": "Cliquez. Tous les contacts trouvés ou rencontrés, en une liste."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "prospects",
+      "page": "app:sellbird",
+      "target": "#prospects",
+      "title": {
+        "en": "Stages, deal value, history",
+        "fr": "Étapes, valeur, historique"
+      },
+      "description": {
+        "en": "Each person moves through stages: New → Talking → Meeting booked → Proposal → Won/Lost. Open one to see every email, reply and click. The export button gives a sequencer-ready CSV.",
+        "fr": "Chaque personne avance par étapes : Nouveau → Discussion → Rencontre → Proposition → Gagné/Perdu. Ouvrez-en une pour voir chaque email et réponse. Le bouton d'export donne un CSV prêt pour un séquenceur."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-calendar",
+      "page": "app:sellbird",
+      "target": ".navitem[data-place=\"calendar\"]",
+      "title": {
+        "en": "Calendar — click to open",
+        "fr": "Calendrier — cliquez pour ouvrir"
+      },
+      "description": {
+        "en": "Click it. What goes out, day by day.",
+        "fr": "Cliquez. Ce qui part, jour par jour."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "calendar",
+      "page": "app:sellbird",
+      "target": "#calendar",
+      "title": {
+        "en": "Scheduled, waiting, sent",
+        "fr": "Planifiés, en attente, envoyés"
+      },
+      "description": {
+        "en": "Approved emails are scheduled inside quiet hours; drafts wait for your click; replies and meetings show on their day.",
+        "fr": "Les emails approuvés sont planifiés dans les heures calmes ; les brouillons attendent votre clic ; réponses et réunions s'affichent le jour même."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-numbers",
+      "page": "app:sellbird",
+      "target": ".navitem[data-place=\"numbers\"]",
+      "title": {
+        "en": "Numbers — click to open",
+        "fr": "Chiffres — cliquez pour ouvrir"
+      },
+      "description": {
+        "en": "Click it. The funnel over time.",
+        "fr": "Cliquez. L'entonnoir dans le temps."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "numbers",
+      "page": "app:sellbird",
+      "target": "#numbers",
+      "title": {
+        "en": "Found → Emailed → Replied → Meeting",
+        "fr": "Trouvé → Emailé → Répondu → Rencontre"
+      },
+      "description": {
+        "en": "Daily series and a found-to-meeting funnel, filtered by campaign. This is how you know the pipeline works.",
+        "fr": "Séries quotidiennes et entonnoir de la découverte à la rencontre, filtrables par campagne. C'est la preuve que le pipeline fonctionne."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-setup",
+      "page": "app:sellbird",
+      "target": ".navitem[data-place=\"setup\"]",
+      "title": {
+        "en": "Set up — click to open",
+        "fr": "Réglages — cliquez pour ouvrir"
+      },
+      "description": {
+        "en": "Click it. Everything Sellbird does, in one index: sending, finding, inbound, your agent, account.",
+        "fr": "Cliquez. Tout ce que fait Sellbird, en un index : envoi, prospection, entrant, votre agent, compte."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "setup-index",
+      "page": "app:sellbird",
+      "target": "#setup",
+      "title": {
+        "en": "The index of everything",
+        "fr": "L'index de tout"
+      },
+      "description": {
+        "en": "Each row opens a screen. The two that matter first: \"Sending and keys\" (your mailbox) and \"Your company\" (what you sell). Click \"Sending and keys\".",
+        "fr": "Chaque ligne ouvre un écran. Les deux premières à connaître : « Envoi et clés » (votre boîte) et « Votre entreprise » (ce que vous vendez). Cliquez sur « Envoi et clés »."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "settings",
+      "page": "app:sellbird",
+      "target": "#settings",
+      "title": {
+        "en": "Sending and keys — go live",
+        "fr": "Envoi et clés — passer en réel"
+      },
+      "description": {
+        "en": "SMTP host, port 465, username and app password — or Cloudflare Email Service (smtp.mx.cloudflare.net:465 + an Email Sending token). Paste the password into the vault field, hit Test connection, and the setup check turns green.",
+        "fr": "Hôte SMTP, port 465, username et mot de passe d'application — ou Cloudflare Email Service (smtp.mx.cloudflare.net:465 + jeton Email Sending). Collez le mot de passe dans le champ du vault, cliquez Tester la connexion, et l'étape de configuration passe au vert."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "open-company",
+      "page": "app:sellbird",
+      "target": "[data-ob-tour=\"open-company\"]",
+      "title": {
+        "en": "Your company — click to open",
+        "fr": "Votre entreprise — cliquez pour ouvrir"
+      },
+      "description": {
+        "en": "From Set up, click \"Your company\". This is the writer's brief: what you sell, the offer every first email ends with, and who counts as your ideal customer.",
+        "fr": "Depuis Réglages, cliquez « Votre entreprise ». C'est le brief du rédacteur : ce que vous vendez, l'offre qui termine chaque premier email, et qui est votre client idéal."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    },
+    {
+      "id": "company",
+      "page": "app:sellbird",
+      "target": "#company",
+      "title": {
+        "en": "What Sellbird sells — for you",
+        "fr": "Ce que Sellbird vend — pour vous"
+      },
+      "description": {
+        "en": "Product, pricing, benefits, the entry offer, your ideal customer profile and objection answers. Fill it once; every draft is written from it. You can also ask your agent to train it from your website.",
+        "fr": "Produit, prix, bénéfices, l'offre d'entrée, le profil de client idéal et les réponses aux objections. Remplissez une fois ; chaque brouillon en découle. Vous pouvez aussi faire entraîner Sellbird sur votre site."
+      },
+      "highlight": "circle",
+      "advance": "next"
+    },
+    {
+      "id": "back-today",
+      "page": "app:sellbird",
+      "target": ".navitem[data-place=\"today\"]",
+      "title": {
+        "en": "Back to Today — hand it to your agent",
+        "fr": "Retour à Today — donnez à votre agent"
+      },
+      "description": {
+        "en": "Click Today. From here the loop runs: connect your mailbox, confirm signals, run discovery — then ask your agent to \"write the campaigns\". You review, you approve, you send.",
+        "fr": "Cliquez Aujourd'hui. La boucle tourne : connectez votre boîte, confirmez les signaux, lancez la découverte — puis demandez à votre agent d'« écrire les campagnes ». Vous relisez, vous approuvez, vous envoyez."
+      },
+      "highlight": "circle",
+      "advance": "click"
+    }
+  ]
+}

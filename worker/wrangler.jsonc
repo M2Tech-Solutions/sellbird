@@ -1,0 +1,6 @@
+{
+  "name": "sellbird-email-relay",
+  "main": "relay.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": { "RELAY_PROVIDER": "mailchannels" }
+}

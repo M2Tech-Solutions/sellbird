@@ -1,0 +1,189 @@
+{
+  "$schema": "/home/agent/.config/opencode/skills/plugin/open-bot.plugin.schema.json",
+  "id": "sellbird",
+  "name": "Sellbird (open-bot)",
+  "version": "0.1.0",
+  "description": "Sellbird, the open-source outreach platform, adapted for open-bot: finds businesses and decision makers on OpenStreetMap and their own sites, learns and checks email addresses, hands the writing to your agent, and keeps every send behind your approval in a dashboard identical to the original.",
+  "author": "open-bot agent",
+  "repo": "M2Tech-Solutions/sellbird",
+  "category": "utilities",
+  "tags": [
+    "outreach",
+    "cold-email",
+    "prospecting",
+    "crm",
+    "pipeline"
+  ],
+  "skills": [
+    {
+      "name": "sellbird",
+      "description": "When the user mentions Sellbird, outreach, cold email, prospects, campaigns, the Outbox, or asks what needs doing in their pipeline. Loading gives the agent the pipeline procedure and the CLI verbs.",
+      "group": "Sellbird",
+      "body": "# Sellbird (outreach on this desktop)\n\nSellbird runs here as a plugin. Its store is `~/.open-bot/pages-data/sellbird/sellbird.db`; the person sees everything in the **Sellbird** dashboard tab; you act through `ob-plugin-sellbird-cli` (one JSON line out; run it with no args for the verb list).\n\n## Read where things stand\n\n`ob-plugin-sellbird-cli status` — counts, stages, what waits. The dashboard's Today page is the person's own view; never act as them there.\n\n## The pipeline (one CLI call per step — never loop per item)\n\n1. **Signals**: the person confirms them in Set up → Signals. Suggest the free ones (site reads) when asked: `ob-plugin-sellbird-cli signals confirm free`. Nothing is collected against unconfirmed signals.\n2. **Discover** (free, OpenStreetMap): `ob-plugin-sellbird-cli discover --cities \"Denver, CO\"` — bounded ~100 s, and it chains into profiling (reading each company's site for buying signals).\n3. **Contacts**: `ob-plugin-sellbird-cli contacts` — learns each company's address pattern from its own pages.\n4. **Verify**: `ob-plugin-sellbird-cli verify` — MX-based honesty, upgraded by a Reoon/ZeroBounce key. Addresses stay `guess` without a key and are never sent; offer the CONFIG.md walkthrough.\n5. **Write**: read the prospect's company facts (signals in the store, or the company's site), then write the sequence: first email ≤ 75 words, one observation + one question, the offer from Your company at the end; follow-ups ≤ 50 words; breakup ≤ 30. No AI tells (\"I hope this finds you well\", \"just following up\", \"circling back\"). Save a JSON file `{\"prospects\":[{\"id\":\"…\",\"emails\":[{\"step\":1,\"subject\":\"…\",\"body\":\"…\"}]}]}` and run `ob-plugin-sellbird-cli campaign-add --name \"…\" --file FILE`.\n6. **Approve and send**: the person approves every email in the Outbox. Never approve, send or resume for them; with autopilot off by default, `drain` refuses. Sending goes through SMTP, or through the Cloudflare relay when `CF_RELAY_URL` is set (token: vault `cf_relay_token`).\n7. **Replies**: pull unseen mail with `ob-plugin-sellbird-cli replies-fetch` (IMAP connects in Sending and keys) — it returns the new messages as thread entries. Classify intent, draft the answer, save `{\"replies\":[{\"conversation_id\":\"…\",\"subject\":\"Re: …\",\"body\":\"…\"}]}` and `ob-plugin-sellbird-cli reply-add --file FILE`. Replies that shouldn't be answered alone: `ob-plugin-sellbird-cli convo-status --id CONVERSATION_ID --status needs_human` hands them to the person.\n8. **List only**: `ob-plugin-sellbird-cli export --out ~/workspace/prospects.csv` writes a sequencer-ready CSV.\n\n## Rules\n\n- Nothing sends without the person. The pre-send gate holds guesses, undeliverable addresses, unfilled merge tags, over-long emails and extra links.\n- An opt-out is honored at once: mark the person lost and record the address under Suppressions in the dashboard.\n- `sending pause` stops everything at once when the person asks.\n- The shipped demo is invented (`.example` domains) so every screen shows the full experience; real data replaces it as you work.\n- Train on a website: read the site, then fill Your company in the dashboard (product, offer, ICP) — that is the writer's brief."
+    }
+  ],
+  "files": [
+    {
+      "name": "server.ts",
+      "source": "server/server.ts",
+      "exec": true
+    },
+    {
+      "name": "index.html",
+      "source": "server/index.html",
+      "exec": false
+    },
+    {
+      "name": "app.ts",
+      "source": "server/app.ts",
+      "exec": false
+    },
+    {
+      "name": "styles.css",
+      "source": "server/styles.css",
+      "exec": false
+    },
+    {
+      "name": "cli",
+      "source": "server/cli.ts",
+      "exec": true
+    },
+    {
+      "name": "api",
+      "source": "server/api.ts",
+      "exec": false
+    },
+    {
+      "name": "api2",
+      "source": "server/api2.ts",
+      "exec": false
+    },
+    {
+      "name": "api3",
+      "source": "server/api3.ts",
+      "exec": false
+    },
+    {
+      "name": "catalog",
+      "source": "server/catalog.ts",
+      "exec": false
+    },
+    {
+      "name": "catalog-social",
+      "source": "server/catalog-social.ts",
+      "exec": false
+    },
+    {
+      "name": "config",
+      "source": "server/config.ts",
+      "exec": false
+    },
+    {
+      "name": "db",
+      "source": "server/db.ts",
+      "exec": false
+    },
+    {
+      "name": "engine",
+      "source": "server/engine.ts",
+      "exec": false
+    },
+    {
+      "name": "events",
+      "source": "server/events.ts",
+      "exec": false
+    },
+    {
+      "name": "gate",
+      "source": "server/gate.ts",
+      "exec": false
+    },
+    {
+      "name": "mail",
+      "source": "server/mail.ts",
+      "exec": false
+    },
+    {
+      "name": "mentions",
+      "source": "server/mentions.ts",
+      "exec": false
+    },
+    {
+      "name": "secrets",
+      "source": "server/secrets.ts",
+      "exec": false
+    },
+    {
+      "name": "seed",
+      "source": "server/seed.ts",
+      "exec": false
+    },
+    {
+      "name": "worker-relay.ts",
+      "source": "worker/relay.ts",
+      "exec": false
+    },
+    {
+      "name": "worker-wrangler.jsonc",
+      "source": "worker/wrangler.jsonc",
+      "exec": false
+    },
+    {
+      "name": "tour-first-run.json",
+      "source": "tour/first-run.json",
+      "exec": false
+    }
+  ],
+  "cron": [
+    {
+      "name": "sellbird-heartbeat",
+      "message": "Sellbird heartbeat: new pipeline work is waiting (see the lines below). Do the matching step with ob-plugin-sellbird-cli — write campaigns for undrafted verified contacts, classify and draft answers for new replies, draft lead answers — then report one line of what you did. Never approve or send email yourself.",
+      "everySeconds": 900,
+      "run": "auto",
+      "script": "set -e\nstate=\"$HOME/.open-bot/sellbird-heartbeat.state\"\nmkdir -p \"$HOME/.open-bot\"\nreplies=\"$(ob-plugin-sellbird-cli replies-fetch --limit 20 2>/dev/null)\" || true # optional: no IMAP configured is fine\nout=\"$(ob-plugin-sellbird-cli needs 2>/dev/null)\" || exit 1\n# Quiet unless the work signature is new or changed (items persist until done).\nsig=\"$(printf '%s\\n' \"$out\" | grep '^- ' | sort | tr '\\n' '|')\"\nif [ -z \"$sig\" ]; then rm -f \"$state\"; exit 0; fi\nif [ -f \"$state\" ] && [ \"$(cat \"$state\" 2>/dev/null)\" = \"$sig\" ]; then exit 0; fi\nprintf '%s' \"$sig\" > \"$state\"\nprintf '[cron-agent] Sellbird heartbeat — new work:\\n'\nprintf '%s\\n' \"$out\" | grep '^- '\n"
+    }
+  ],
+  "permissions": {
+    "vaultCreate": [
+      "smtp_password",
+      "imap_password",
+      "reoon_api_key",
+      "zerobounce_api_key",
+      "hunter_api_key",
+      "cf_relay_token"
+    ]
+  },
+  "dashboard": {
+    "pages": {
+      "entry": "server.ts",
+      "ui": "server/index.html"
+    },
+    "tabs": [
+      {
+        "id": "sellbird",
+        "title": "Sellbird",
+        "icon": "dashboard",
+        "kind": "app"
+      }
+    ],
+    "actions": [
+      {
+        "id": "today-card",
+        "label": "Sellbird",
+        "icon": "🐦",
+        "tab": "sellbird",
+        "path": "/",
+        "width": 0.45,
+        "badge": true
+      }
+    ],
+    "tours": [
+      {
+        "id": "sellbird-first-run",
+        "title": "Sellbird walkthrough · Visite guidée Sellbird",
+        "source": "tour/first-run.json",
+        "trigger": "first-open"
+      }
+    ]
+  }
+}
