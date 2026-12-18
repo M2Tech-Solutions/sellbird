@@ -51,18 +51,37 @@ function hostOf(url: string): string {
   try { return new URL(url).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; }
 }
 
+function isPublicIp(ip: string): boolean {
+  const parts = ip.split(".").map(Number);
+  if (parts.length !== 4 || parts.some((n) => Number.isNaN(n))) return false;
+  if (parts[0] === 10 || parts[0] === 127 || parts[0] === 0 || parts[0] >= 224) return false;
+  if (parts[0] === 192 && parts[1] === 168) return false;
+  if (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) return false;
+  if (parts[0] === 169 && parts[1] === 254) return false;
+  return true;
+}
+
 function isPublicHttpUrl(raw: string): boolean {
   try {
     const u = new URL(raw);
     if (u.protocol !== "http:" && u.protocol !== "https:") return false;
     const host = u.hostname.toLowerCase();
     if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return false;
-    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-      const parts = host.split(".").map(Number);
-      if (parts[0] === 10 || parts[0] === 127 || parts[0] === 0 || (parts[0] === 192 && parts[1] === 168)
-        || (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) || (parts[0] === 169 && parts[1] === 254)) return false;
-    }
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) return isPublicIp(host);
     return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Every resolved address must be public: a discovered hostname that resolves
+ * to a private, link-local or reserved address (DNS rebinding, metadata
+ * endpoints) is refused before any fetch, matching cli.ts's fetchPage. */
+async function hostResolvesPublic(hostname: string): Promise<boolean> {
+  try {
+    const { lookup } = await import("node:dns/promises");
+    const results = await lookup(hostname, { all: true });
+    return results.length > 0 && results.every((r) => isPublicIp(r.address));
   } catch {
     return false;
   }
@@ -73,6 +92,7 @@ function isPublicHttpUrl(raw: string): boolean {
  * redirects must still be the same host. */
 async function fetchSameHost(url: string, baseHost: string, timeoutMs = 12000): Promise<{ ok: boolean; text: string; url: string }> {
   if (!isPublicHttpUrl(url)) return { ok: false, text: "", url };
+  if (!(await hostResolvesPublic(new URL(url).hostname))) return { ok: false, text: "", url };
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
